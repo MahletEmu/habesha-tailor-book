@@ -1,0 +1,19 @@
+{
+  "name": "habesha-tailor-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Ethiopian Habesha Traditional Clothing Tailor Shop Management System",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node scripts/initDb.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.12.0"
+  }
+}

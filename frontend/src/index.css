@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #FAF6F0;
+    color: #1C1917;
+    font-family: 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+}
+
+.tibeb-strip {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #D95B16 0px,
+    #D95B16 10px,
+    #1C1917 10px,
+    #1C1917 14px,
+    #EAB308 14px,
+    #EAB308 20px,
+    #15803D 20px,
+    #15803D 24px
+  );
+}
