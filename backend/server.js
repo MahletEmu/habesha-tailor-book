@@ -1,9 +1,11 @@
+import fs from 'fs';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import multer from 'multer';
 import pool, { DEFAULT_OWNER_ID } from './config/db.js';
 import { UPLOADS_DIR } from './config/upload.js';
+import { initDatabase } from './scripts/initDb.js';
 import orderRoutes from './routes/orderRoutes.js';
 import customerRoutes from './routes/customerRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
@@ -13,9 +15,13 @@ dotenv.config();
 const app = express();
 const PORT = Number(process.env.PORT || 5000);
 
+if (!fs.existsSync(UPLOADS_DIR)) {
+  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+}
+
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN || '*',
+    origin: process.env.FRONTEND_URL || process.env.CLIENT_ORIGIN || '*',
   })
 );
 app.use(express.json());
@@ -66,6 +72,16 @@ app.use((err, _req, res, _next) => {
   return res.status(statusCode).json({ message });
 });
 
-app.listen(PORT, () => {
-  console.log(`Habesha Tailor API listening on http://localhost:${PORT}`);
-});
+async function startServer() {
+  try {
+    await initDatabase();
+    app.listen(PORT, () => {
+      console.log(`Habesha Tailor API listening on http://localhost:${PORT}`);
+    });
+  } catch (err) {
+    console.error('Failed to initialize server:', err.message || err);
+    process.exit(1);
+  }
+}
+
+startServer();
